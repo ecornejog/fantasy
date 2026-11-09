@@ -31,12 +31,14 @@ from functools import lru_cache
 #    rating, HLTV rating * 1000, etc.) - only the *differences* matter.
 # ---------------------------------------------------------------------------
 TEAMS = [
-    ("mongolz", 1718),
-    ("furia", 1916),
-    ("navi", 1730),
-    ("mouz", 1981),
-    ("bb", 1860),
-    ("parivision", 1660),
+    ("legacy", 1614),
+    ("furia", 1898),
+    ("vitality", 1922),
+    ("falcons", 1758),
+    ("spirit", 1828),
+    ("fut", 1684),
+    ("mouz", 1997),
+    ("g2", 1584),
     ]
 
 
@@ -392,34 +394,52 @@ def simulate_tournament(teams):
 
         # --- Double elimination bracket structure ---
     t = teams  # shorthand, list of X team names in seed order
-    # --- Opening Round ---
     
+    # --- Opening Round ---
+    gaor1w, gaor1l = play_match(t[0], t[1])
+    gaor2w, gaor2l = play_match(t[2], t[3])
+    gbor1w, gbor1l = play_match(t[4], t[5])
+    gbor2w, gbor2l = play_match(t[6], t[7])
 
+    # --- second round ---
+    gafirst, gasecond = play_match(gaor1w, gaor2w)
+    gbfirst, gbsecond = play_match(gbor1w, gbor2w)
+
+    gathird, galast = play_match(gaor1l, gaor2l)
+    gbthird, gblast = play_match(gbor1l, gbor2l)
+
+    gafirst.padding_rounds = 1
+    gbfirst.padding_rounds = 1
+
+    galast.elim_rounds = 3
+    gblast.elim_rounds = 3
 
     #quarterfinals
-    qf1w, qf1l = play_match(t[5], t[2])  
-    qf2w, qf2l = play_match(t[1], t[4])
+    qf1w, qf1l = play_match(gathird, gbsecond)
+    qf2w, qf2l = play_match(gbthird, gasecond)
 
-    t[0].padding_rounds += 1  # bye to semifinals
-    t[3].padding_rounds += 1  # bye to semifinals
     qf1l.elim_rounds = 2
     qf2l.elim_rounds = 2
 
-    #semifinals
-    sf1w, sf1l = play_match(t[0], qf1w)    
-    sf2w, sf2l = play_match(t[3], qf2w)
+    # semifinals
+    sf1w, sf1l = play_match(gafirst, qf1w)
+    sf2w, sf2l = play_match(gbfirst, qf2w)
 
-    #final and 3rd place match
+    sf1l.elim_rounds = 1
+    sf2l.elim_rounds = 1
+
+    #final
     final_w, final_l = play_match(sf1w, sf2w)
-    third_w, third_l = play_match(sf1l, sf2l)
 
     placements = {
         final_w: "1st",
         final_l: "2nd",
-        third_w: "3rd",
-        third_l: "4th",
+        sf1l: "3rd-4th",
+        sf2l: "3rd-4th",
         qf1l: "5th-6th",
         qf2l: "5th-6th",
+        galast: "7th-8th",
+        gblast: "7th-8th",
     }
 
 
@@ -428,7 +448,7 @@ def simulate_tournament(teams):
 # ---------------------------------------------------------------------------
 # 5. MONTE CARLO LOOP
 # ---------------------------------------------------------------------------
-PLACEMENT_ORDER = ["1st", "2nd", "3rd", "4th", "5th-6th"]
+PLACEMENT_ORDER = ["1st", "2nd", "3rd-4th", "5th-6th", "7th-8th"]
 
 
 

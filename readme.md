@@ -2,15 +2,15 @@
 
 Este repo ayuda a crear el mejor equipo y asignar roles del fantasy de hltv.
 
-## IEM Beijing 26 Group stage
+## BLAST Rivals 2026 Season 2
 
-Equipo: wonderful, pr, 910, bit, techno
+Equipo: zywoo, spinx, xfloud, try, dumau
 
-1 → (5)avenger (3.85), (14)4k (2.30) | promedio = 3.08                                                                        
-2 → (12)assist (4.40), (1)Pistol (2.40) | promedio = 3.40                                                                     
-3 → (4)top (3.40), (15)carry (3.30) | promedio = 3.35  
-4 → (18)hellcase, (9)kast (2.30), (16)cannon (1.70) | promedio = 2.00  
-5 → (6)bait (3.45), (2)Bottom (3.05) | promedio = 3.25    
+1 → (4)top (4.00), (1)Pistol (3.50), (15)carry (3.00) | promedio = 3.50  
+2 → (2)Bottom (2.50), (9)kast (2.20), (14)4k (1.65), (13)Aim bot (1.15) | promedio = 1.88  
+3 → (12)assist (4.80), (6)bait (3.85), (16)cannon (2.90) | promedio = 3.85  
+4 → (18)hellcase, (11)saver (2.20), (8)flash (1.30), (3)Clutch (1.20) | promedio = 1.57  
+5 → (5)avenger (3.35), (10)kobe (1.45), (7)rambo (0.50) | promedio = 1.77  
 
 ## Previous results
 
