@@ -31,14 +31,22 @@ from functools import lru_cache
 #    rating, HLTV rating * 1000, etc.) - only the *differences* matter.
 # ---------------------------------------------------------------------------
 TEAMS = [
-    ("legacy", 1614),
-    ("furia", 1898),
-    ("vitality", 1922),
-    ("falcons", 1758),
-    ("spirit", 1828),
-    ("fut", 1684),
-    ("mouz", 1997),
-    ("g2", 1584),
+    ("nip", 1509),
+    ("pv", 1572),
+    ("heroic", 1496),
+    ("faze", 1445),
+    ("liquid", 1526),
+    ("EF", 1433),
+    ("100t", 1513),
+    ("9z", 1383),
+    ("m80", 1418),
+    ("dendele", 1414),
+    ("imperial", 1353),
+    ("wildcard", 1328),
+    ("bcg", 1285),
+    ("flyquest", 1296),
+    ("chingin", 1224),
+    ("lynn", 1203),
     ]
 
 
@@ -392,54 +400,113 @@ def simulate_tournament(teams):
     for team in teams:
         team.reset_stats()
 
-        # --- Double elimination bracket structure ---
-    t = teams  # shorthand, list of X team names in seed order
-    
-    # --- Opening Round ---
-    gaor1w, gaor1l = play_match(t[0], t[1])
-    gaor2w, gaor2l = play_match(t[2], t[3])
-    gbor1w, gbor1l = play_match(t[4], t[5])
-    gbor2w, gbor2l = play_match(t[6], t[7])
+    WINS_TO_ADVANCE = 3
+    LOSSES_TO_ELIMINATE = 3
 
-    # --- second round ---
-    gafirst, gasecond = play_match(gaor1w, gaor2w)
-    gbfirst, gbsecond = play_match(gbor1w, gbor2w)
+    n = len(teams)
+    state = {
+        team.name: {
+            "team": team,
+            "seed": i + 1,
+            "wins": 0,
+            "losses": 0,
+            "opponents": set(),
+        }
+        for i, team in enumerate(teams)
+    }
+    match_log = []
 
-    gathird, galast = play_match(gaor1l, gaor2l)
-    gbthird, gblast = play_match(gbor1l, gbor2l)
+    round_number = 0
+    while True:
+        active = [
+            name for name, s in state.items()
+            if s["wins"] < WINS_TO_ADVANCE and s["losses"] < LOSSES_TO_ELIMINATE
+        ]
+        if not active:
+            break
+        round_number += 1
 
-    gafirst.padding_rounds = 1
-    gbfirst.padding_rounds = 1
+        # --- Build this round's matches (all pairings decided BEFORE playing) ---
+        if round_number == 1:
+            by_seed = sorted(active, key=lambda nm: state[nm]["seed"])
+            half = len(by_seed) // 2
+            matches = [(by_seed[i], by_seed[i + half]) for i in range(half)]
 
-    galast.elim_rounds = 3
-    gblast.elim_rounds = 3
+        else:
+            bh = {name: buchholz(name, state) for name in active}
+            pools = defaultdict(list)
+            for name in active:
+                pools[(state[name]["wins"], state[name]["losses"])].append(name)
 
-    #quarterfinals
-    qf1w, qf1l = play_match(gathird, gbsecond)
-    qf2w, qf2l = play_match(gbthird, gasecond)
+            matches = []
+            for pool in pools.values():
+                pool.sort(key=lambda nm: (-bh[nm], state[nm]["seed"]))
+                matches.extend(pair_pool_buchholz(pool, state))
 
-    qf1l.elim_rounds = 2
-    qf2l.elim_rounds = 2
 
-    # semifinals
-    sf1w, sf1l = play_match(gafirst, qf1w)
-    sf2w, sf2l = play_match(gbfirst, qf2w)
+        # --- Play the round ---
+        for name_a, name_b in matches:
+            winner_team, loser_team = play_match(
+                state[name_a]["team"], state[name_b]["team"]
+            )
+            w = state[winner_team.name]
+            l = state[loser_team.name]
 
-    sf1l.elim_rounds = 1
-    sf2l.elim_rounds = 1
+            w["wins"] += 1
+            l["losses"] += 1
+            w["opponents"].add(loser_team.name)
+            l["opponents"].add(winner_team.name)
+            match_log.append((round_number, winner_team.name, loser_team.name))
 
-    #final
-    final_w, final_l = play_match(sf1w, sf2w)
-
+    # --- Final standings ---
+    final_bh = {name: buchholz(name, state) for name in state}
+    ordered_names = sorted(
+        state,
+        key=lambda nm: (
+            -state[nm]["wins"],
+            state[nm]["losses"],
+            -final_bh[nm],
+            state[nm]["seed"],
+        ),
+    )
+    standings = [state[nm]["team"] for nm in ordered_names]
+    records = {
+        nm: {
+            "wins": state[nm]["wins"],
+            "losses": state[nm]["losses"],
+            "buchholz": final_bh[nm],
+            "seed": state[nm]["seed"],
+        }
+        for nm in state
+    }
+    standings[0].padding_rounds = 2
+    standings[1].padding_rounds = 2
+    standings[2].padding_rounds = 1
+    standings[3].padding_rounds = 1
+    standings[4].padding_rounds = 1
+    standings[11].elim_rounds = 1
+    standings[12].elim_rounds = 1
+    standings[13].elim_rounds = 1
+    standings[14].elim_rounds = 2
+    standings[15].elim_rounds = 2
+        
     placements = {
-        final_w: "1st",
-        final_l: "2nd",
-        sf1l: "3rd-4th",
-        sf2l: "3rd-4th",
-        qf1l: "5th-6th",
-        qf2l: "5th-6th",
-        galast: "7th-8th",
-        gblast: "7th-8th",
+        standings[0]: "3-0",
+        standings[1]: "3-0",
+        standings[2]: "3-1",
+        standings[3]: "3-1",
+        standings[4]: "3-1",
+        standings[5]: "3-2",
+        standings[6]: "3-2",
+        standings[7]: "3-2",
+        standings[8]: "2-3",
+        standings[9]: "2-3",
+        standings[10]: "2-3",
+        standings[11]: "1-3",
+        standings[12]: "1-3",
+        standings[13]: "1-3",
+        standings[14]: "0-3",
+        standings[15]: "0-3",
     }
 
 
@@ -448,7 +515,7 @@ def simulate_tournament(teams):
 # ---------------------------------------------------------------------------
 # 5. MONTE CARLO LOOP
 # ---------------------------------------------------------------------------
-PLACEMENT_ORDER = ["1st", "2nd", "3rd-4th", "5th-6th", "7th-8th"]
+PLACEMENT_ORDER = ["3-0", "3-1", "3-2", "2-3", "1-3", "0-3"]
 
 
 
@@ -486,7 +553,7 @@ def print_results(placement_counts, stat_sums, n_sims, team_names):
     print(header)
     print("-" * len(header))
 
-    sorted_teams = sorted(team_names, key=lambda tm: placement_counts[tm]["1st"], reverse=True)
+    sorted_teams = sorted(team_names, key=lambda tm: placement_counts[tm]["3-0"], reverse=True)
 
     for team in sorted_teams:
         row = team.ljust(col_width)

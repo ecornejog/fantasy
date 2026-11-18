@@ -2,15 +2,15 @@
 
 Este repo ayuda a crear el mejor equipo y asignar roles del fantasy de hltv.
 
-## BLAST Rivals 2026 Season 2
+##  Stage 1 - PGL Major Singapore 2026  
 
-Equipo: zywoo, spinx, xfloud, try, dumau
+Equipo: starry, device, rain, nilo, vini
 
-1 → (4)top (4.00), (1)Pistol (3.50), (15)carry (3.00) | promedio = 3.50  
-2 → (2)Bottom (2.50), (9)kast (2.20), (14)4k (1.65), (13)Aim bot (1.15) | promedio = 1.88  
-3 → (12)assist (4.80), (6)bait (3.85), (16)cannon (2.90) | promedio = 3.85  
-4 → (18)hellcase, (11)saver (2.20), (8)flash (1.30), (3)Clutch (1.20) | promedio = 1.57  
-5 → (5)avenger (3.35), (10)kobe (1.45), (7)rambo (0.50) | promedio = 1.77  
+1 → (5)avenger (3.80), (1)Pistol (2.55) | promedio = 3.17                                                                                                                   
+2 → (15)carry (2.55), (9)kast (2.00), (8)flash (1.50), (11)saver (1.30) | promedio = 1.84  
+3 → (18) hellcase, (3)Clutch (1.25), (17)farmer (0.75), (7)rambo (0.35) | promedio = 0.78  
+4 → (4)top (3.05), (14)4k (2.15), (16)cannon (2.15), (13)Aim bot (1.65) | promedio = 2.25  
+5 → (12)assist (4.50), (6)bait (3.05), (10)kobe (2.80), (2)Bottom (2.30) | promedio = 3.16  
 
 ## Previous results
 
