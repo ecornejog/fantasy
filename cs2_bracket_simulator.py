@@ -31,22 +31,22 @@ from functools import lru_cache
 #    rating, HLTV rating * 1000, etc.) - only the *differences* matter.
 # ---------------------------------------------------------------------------
 TEAMS = [
-    ("nip", 1509),
-    ("pv", 1572),
-    ("heroic", 1496),
-    ("faze", 1445),
-    ("liquid", 1526),
-    ("EF", 1433),
-    ("100t", 1513),
-    ("9z", 1383),
-    ("m80", 1418),
-    ("dendele", 1414),
-    ("imperial", 1353),
-    ("wildcard", 1328),
-    ("bcg", 1285),
-    ("flyquest", 1296),
-    ("chingin", 1224),
-    ("lynn", 1203),
+    ("fut", 1612),
+    ("nemiga", 1615),
+    ("g2", 1571),
+    ("1win", 1510),
+    ("navi", 1764),
+    ("astralis", 1482),
+    ("mongolz", 1751),
+    ("mibr", 1479),
+    ("flyquest", 1372),
+    ("nip", 1511),
+    ("liquid", 1540),
+    ("ef", 1470),
+    ("pv", 1587),
+    ("imp", 1381),
+    ("lynn", 1322),
+    ("100thieves", 1508),
     ]
 
 
