@@ -31,7 +31,8 @@ def compute_player_points(df: pd.DataFrame) -> pd.DataFrame:
 
     df["total_rounds_played"] = df["win_rounds"] + df["loss_rounds"]
 
-    df["base_points"] = ((df["rating"] - 100) / 2.0) * df["total_rounds_played"]
+    # add +13 to rating for winning match and -13 for lossing match, according to HLTV brAIn
+    df["base_points"] = ((df["rating"] + 13 - 100) / 2.0) * df["win_rounds"] + ((df["rating"] - 13 - 100) / 2.0) * df["loss_rounds"]
 
     df["team_points"] = (6 * df["win_rounds"]) + (-3 * df["loss_rounds"]) + (-3 * df["elim_rounds"])
 

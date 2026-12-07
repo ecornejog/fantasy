@@ -2,15 +2,15 @@
 
 Este repo ayuda a crear el mejor equipo y asignar roles del fantasy de hltv.
 
-##  Stage 3 - PGL Major Singapore 2026  
+##  Playoffs - PGL Major Singapore 2026  
 
-Equipo: wondeful, biut,sunpapi, rain, device
+Equipo: ropz, flamez, sunpaypal, krabman, artfrost
 
-1 → (4)top (3.05), (1)Pistol (2.65), (9)kast (2.10), (14)4k (2.10) | promedio = 2.48  
-2 → (5)avenger (3.90), (6)bait (2.80), (13)Aim bot (1.80), (7)rambo (0.40) | promedio = 2.23  
-3 → (18) hellcase, (3)Clutch (1.60), (11)saver (1.60) | promedio = 1.60  
-4 → (12)assist (4.15), (16)cannon (2.15), (2)Bottom (1.90), (17)farmer (0.90) | promedio = 2.27  
-5 → (15)carry (2.35), (10)kobe (1.65), (8)flash (1.50) | promedio = 1.83  
+1 → (18)Hellcase, (1)Pistol (2.25), (4)top (2.00), (15)carry (1.55) | promedio = 1.93                                                                      
+2 → (12)assist (4.65), (6)bait (3.45), (17)farmer (2.85) | promedio = 3.65  
+3 → (5)avenger (3.55), (2)Bottom (1.65) | promedio = 2.60  
+4 → (16)cannon (3.05), (14)4k (1.60) | promedio = 2.33  
+5 → (11)saver (2.45), (9)kast (2.40) | promedio = 2.42  
 
 
 ## Previous results
